@@ -1,0 +1,47 @@
+CREATE TABLE `Passenger` (
+  `PassNo` INTEGER,
+  `PassFirstName` VARCHAR(25),
+  `PassLastName` VARCHAR(25),
+  `PassStreet` VARCHAR(25),
+  `PassCity` VARCHAR(25),
+  `PassState` VARCHAR(25),
+  `PassZip` VARCHAR(25),
+  `PassEmail` VARCHAR(25),
+  PRIMARY KEY (`PassNo`)
+);
+
+CREATE TABLE `Reservation` (
+  `ResNo` INTEGER,
+  `ResDate` DATE,
+  `ResSeatNo` VARCHAR(5),
+  `ResClass` VARCHAR(5),
+  `ResStatus` VARCHAR(5),
+  `PassNo` INTEGER,
+  `EmpNo` INTEGER,
+  `FlightNo` INTEGER,
+  PRIMARY KEY (`ResNo`),
+  FOREIGN KEY (`ResSeatNo`)
+      REFERENCES `Passenger`(`PassLastName`)
+);
+
+CREATE TABLE `Employee` (
+  `EmpNo` INTEGER,
+  `EmpFirstName` VARCHAR(15),
+  `EmpLastName` VARCHAR(15),
+  `EmpPhone` VARCHAR(15),
+  `EmpEmail` VARCHAR(15),
+  `EmpPosition` VARCHAR(15),
+  `EmpDeptName` VARCHAR(15),
+  PRIMARY KEY (`EmpNo`)
+);
+
+CREATE TABLE `Flight` (
+  `FlightNo` INTEGER,
+  `FlightOrigin` VARCHAR(10),
+  `FlightDestination` VARCHAR(10),
+  `FlightDepartTime` DATE,
+  `FlightArrivalTime` DATE,
+  `FlightStatus` VARCHAR(5),
+  PRIMARY KEY (`FlightNo`)
+);
+
